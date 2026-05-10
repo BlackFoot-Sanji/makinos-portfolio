@@ -1,0 +1,148 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-brand-primary: #a855f7; /* Electric Violet */
+  --color-brand-secondary: #6366f1; /* Indigo */
+  
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+}
+
+:root {
+  --bg-color: #000000;
+  --text-color: #ffffff;
+  --surface-color: #0a0a0a;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --grid-line: rgba(255, 255, 255, 0.03);
+  --hero-gradient-start: #ffffff;
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --accent-glow: rgba(168, 85, 247, 0.15);
+  color-scheme: dark;
+}
+
+:root.light {
+  --bg-color: #ffffff;
+  --text-color: #000000;
+  --surface-color: #f7f7f8;
+  --border-color: rgba(0, 0, 0, 0.08);
+  --grid-line: rgba(0, 0, 0, 0.04);
+  --hero-gradient-start: #000000;
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --accent-glow: rgba(168, 85, 247, 0.08);
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  @apply font-sans antialiased selection:bg-brand-primary/30;
+  margin: 0;
+  overflow-x: hidden;
+  transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1), color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dynamic Texture & Overrides */
+.text-white {
+  color: var(--text-color) !important;
+}
+
+.text-white\/90 { color: color-mix(in srgb, var(--text-color) 90%, transparent) !important; }
+.text-white\/80 { color: color-mix(in srgb, var(--text-color) 80%, transparent) !important; }
+.text-white\/70 { color: color-mix(in srgb, var(--text-color) 70%, transparent) !important; }
+.text-white\/60 { color: color-mix(in srgb, var(--text-color) 60%, transparent) !important; }
+.text-white\/50 { color: color-mix(in srgb, var(--text-color) 50%, transparent) !important; }
+.text-white\/40 { color: color-mix(in srgb, var(--text-color) 40%, transparent) !important; }
+.text-white\/30 { color: color-mix(in srgb, var(--text-color) 30%, transparent) !important; }
+.text-white\/20 { color: color-mix(in srgb, var(--text-color) 20%, transparent) !important; }
+
+.bg-white\/5 { background-color: var(--glass-bg); }
+.bg-white\/\[0\.03\] { background-color: var(--glass-bg); }
+.bg-white\/\[0\.08\] { background-color: color-mix(in srgb, var(--text-color) 8%, transparent); }
+
+.grid-background {
+  background-size: 40px 40px;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  mask-image: radial-gradient(circle at center, black, transparent 90%);
+  transition: background-image 0.5s ease;
+}
+
+.hero-title {
+  background: linear-gradient(135deg, var(--hero-gradient-start) 0%, #a855f7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  transition: background 0.5s ease;
+}
+
+.glass {
+  backdrop-filter: blur(12px);
+  background-color: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  transition: background-color 0.5s ease, border-color 0.5s ease;
+}
+
+.bg-surface {
+  background-color: var(--surface-color);
+  transition: background-color 0.5s ease;
+}
+
+.border-white\/5, .border-white\/10 {
+  border-color: var(--border-color);
+  transition: border-color 0.5s ease;
+}
+
+.text-white\/50 {
+  color: color-mix(in srgb, var(--text-color) 50%, transparent);
+  transition: color 0.5s ease;
+}
+
+.text-white\/40 {
+  color: color-mix(in srgb, var(--text-color) 40%, transparent);
+  transition: color 0.5s ease;
+}
+
+.text-white\/30 {
+  color: color-mix(in srgb, var(--text-color) 30% , transparent);
+  transition: color 0.5s ease;
+}
+
+.text-white\/20 {
+  color: color-mix(in srgb, var(--text-color) 20% , transparent);
+  transition: color 0.5s ease;
+}
+
+.bg-foreground {
+  background-color: var(--text-color);
+}
+
+.text-background {
+  color: var(--bg-color);
+}
+
+.text-dynamic {
+  color: var(--text-color);
+}
+
+.card-hover {
+  @apply transition-all duration-300 hover:scale-[1.02] hover:border-brand-primary/50;
+}
+
+/* Custom fade-in-up animation if needed, but we'll use motion */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fade-in-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
